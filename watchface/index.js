@@ -199,6 +199,39 @@ WatchFace({
       align_h: hmUI.align.LEFT,
     })
 
+    // Le titre
+    hmUI.createWidget(hmUI.widget.TEXT, {
+      x: 0,
+      y: 273,
+      w: 466,
+      h: 40,
+      color: 0xb8b8b8,
+      text_size: 22,
+      char_space: 2,
+      font: 'fonts/BarlowSemiBold.ttf',
+      align_h: hmUI.align.CENTER_H,
+      align_v: hmUI.align.CENTER_V,
+      text: 'COUCHER DU SOLEIL',
+    })
+
+    // L'heure du coucher, remplie par la montre
+    hmUI.createWidget(hmUI.widget.TEXT_IMG, {
+      x: 190,
+      y: 307,
+      font_array: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `soleil/${n}.png`),
+      type: hmUI.data_type.SUN_SET,
+      padding: true,
+      dot_image: 'soleil/deuxpoints.png',
+      align_h: hmUI.align.LEFT,
+    })
+
+    // Le séparateur
+    hmUI.createWidget(hmUI.widget.IMG, {
+      x: 80,
+      y: 289,
+      src: 'soleil/separateur.png',
+    })
+
     const mettreAJour = () => {
       heures.setProperty(hmUI.prop.TEXT, deuxChiffres(time.getHours()))
       minutes.setProperty(hmUI.prop.TEXT, deuxChiffres(time.getMinutes()))
