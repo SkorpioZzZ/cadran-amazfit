@@ -3,36 +3,58 @@ import { Time } from '@zos/sensor'
 
 const time = new Time()
 
-function formatTime() {
-  const hh = String(time.getHours()).padStart(2, '0')
-  const mm = String(time.getMinutes()).padStart(2, '0')
-  return `${hh}:${mm}`
+// 5 devient "05"
+function deuxChiffres(n) {
+  return String(n).padStart(2, '0')
 }
 
 WatchFace({
-  onInit() {
-    console.log('cadran init')
-  },
-
   build() {
-    // ÉTAPE A : on crée le texte (déjà fait, rien à changer)
-    const heure = hmUI.createWidget(hmUI.widget.TEXT, {
+    // Les heures, à gauche
+    const heures = hmUI.createWidget(hmUI.widget.TEXT, {
       x: 0,
-      y: 183,
-      w: 466,
-      h: 100,
-      color: 0xff8a1f,
-      text_size: 72,
-      align_h: hmUI.align.CENTER_H,
+      y: 153,
+      w: 208,
+      h: 160,
+      color: 0xffffff,
+      text_size: 120,
+      align_h: hmUI.align.RIGHT,
       align_v: hmUI.align.CENTER_V,
-      text: formatTime(),
+      text: '',
     })
 
-    // ÉTAPE B : le nouveau bloc commence ici
+    // Les deux-points, au milieu
+    hmUI.createWidget(hmUI.widget.TEXT, {
+      x: 208,
+      y: 153,
+      w: 50,
+      h: 160,
+      color: 0xff8a1f,
+      text_size: 120,
+      align_h: hmUI.align.CENTER_H,
+      align_v: hmUI.align.CENTER_V,
+      text: ':',
+    })
+
+    // Les minutes, à droite
+    const minutes = hmUI.createWidget(hmUI.widget.TEXT, {
+      x: 258,
+      y: 153,
+      w: 208,
+      h: 160,
+      color: 0xff8a1f, // <-- LIGNE 1 À CHANGER
+      text_size: 120,
+      align_h: hmUI.align.LEFT,
+      align_v: hmUI.align.CENTER_V,
+      text: '',
+    })
+
     const mettreAJour = () => {
-      heure.setProperty(hmUI.prop.TEXT, formatTime())
+      heures.setProperty(hmUI.prop.TEXT, deuxChiffres(time.getHours()))
+      minutes.setProperty(hmUI.prop.TEXT, deuxChiffres(time.getHours())) // <-- LIGNE 2 À CHANGER
     }
 
+    mettreAJour()
     time.onPerMinute(mettreAJour)
 
     hmUI.createWidget(hmUI.widget.WIDGET_DELEGATE, {
@@ -40,10 +62,5 @@ WatchFace({
         mettreAJour()
       },
     })
-    // le nouveau bloc finit ici
-  },
-
-  onDestroy() {
-    console.log('cadran destroy')
   },
 })
