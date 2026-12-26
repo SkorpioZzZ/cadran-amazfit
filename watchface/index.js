@@ -1,7 +1,8 @@
 import * as hmUI from '@zos/ui'
-import { Time } from '@zos/sensor'
+import { Time, Battery } from '@zos/sensor'
 
 const time = new Time()
+const batterie = new Battery()
 const JOURS = ['LUN', 'MAR', 'MER', 'JEU', 'VEN', 'SAM', 'DIM']
 const MOIS = ['JANV', 'FÉVR', 'MARS', 'AVR', 'MAI', 'JUIN', 'JUIL', 'AOÛT', 'SEPT', 'OCT', 'NOV', 'DÉC']
 
@@ -44,7 +45,7 @@ WatchFace({
       y: 153,
       w: 208,
       h: 160,
-      color: 0xff8a1f, // <-- LIGNE 1 À CHANGER
+      color: 0xff8a1f,
       text_size: 120,
       align_h: hmUI.align.LEFT,
       align_v: hmUI.align.CENTER_V,
@@ -64,12 +65,29 @@ WatchFace({
       text: '',
     })
 
+
+    // La batterie, en bas à gauche
+    const texteBatterie = hmUI.createWidget(hmUI.widget.TEXT, {
+      x: 154,
+      y: 360,
+      w: 90,
+      h: 40,
+      color: 0xf2f2f2,
+      text_size: 30,
+      align_h: hmUI.align.LEFT,
+      align_v: hmUI.align.CENTER_V,
+      text: '',
+    })
+
     const mettreAJour = () => {
       heures.setProperty(hmUI.prop.TEXT, deuxChiffres(time.getHours()))
-      minutes.setProperty(hmUI.prop.TEXT, deuxChiffres(time.getHours())) // <-- LIGNE 2 À CHANGER
-      const jour = JOURS[time.getDay() - 1] // <-- À CORRIGER
+      minutes.setProperty(hmUI.prop.TEXT, deuxChiffres(time.getHours()))
+
+      const jour = JOURS[time.getDay() - 1]
       const mois = MOIS[time.getMonth() - 1]
       date.setProperty(hmUI.prop.TEXT, `${jour} ${time.getDate()} ${mois}`)
+
+      texteBatterie.setProperty(hmUI.prop.TEXT, `${batterie.getCurrent()} %`)
     }
 
     mettreAJour()
