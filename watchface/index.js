@@ -35,6 +35,16 @@ function numeroPile(niveau) {
   return 5
 }
 
+// Choisit le message le plus important
+function messageStatut() {
+  const h = time.getHours()
+
+  if (batterie.getCurrent() <= 15) return 'BATTERIE FAIBLE'
+  if (pas.getCurrent() >= pas.getTarget()) return 'OBJECTIF ATTEINT'
+  if (h >= 23 || h < 5) return 'REPOS CONSEILLÉ'
+  return 'SYSTÈMES OK'
+}
+
 const AOD = hmUI.show_level.ONLY_AOD || hmUI.show_level.ONAL_AOD
 
 // Crée un widget visible seulement quand l'écran est actif
@@ -76,14 +86,14 @@ WatchFace({
     // L'icône des pas
     creer(hmUI.widget.IMG, {
       x: 253,
-      y: 366,
+      y: 360,
       src: 'icones/pas.png',
     })
 
     // L'icône de la batterie
     const imagePile = creer(hmUI.widget.IMG, {
       x: 106,
-      y: 360,
+      y: 354,
       src: 'batterie/5.png',
     })
 
@@ -147,7 +157,7 @@ WatchFace({
     // La batterie, en bas à gauche
     const texteBatterie = creer(hmUI.widget.TEXT, {
       x: 154,
-      y: 354,
+      y: 348,
       w: 90,
       h: 40,
       color: 0xf2f2f2,
@@ -161,7 +171,7 @@ WatchFace({
     // Les pas, en bas à droite
     const textePas = creer(hmUI.widget.TEXT, {
       x: 287,
-      y: 354,
+      y: 348,
       w: 100,
       h: 40,
       color: 0xf2f2f2,
@@ -198,7 +208,7 @@ WatchFace({
     // La température
     creer(hmUI.widget.TEXT_IMG, {
       x: 308,
-      y: 101,
+      y: 96,
       font_array: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `chiffres/${n}.png`),
       type: hmUI.data_type.WEATHER_CURRENT,
       negative_image: 'chiffres/moins.png',
@@ -210,7 +220,7 @@ WatchFace({
     })
 
     // Le titre
-    creer(hmUI.widget.TEXT, {
+    const texteStatut = creer(hmUI.widget.TEXT, {
       x: 0,
       y: 273,
       w: 466,
@@ -221,18 +231,7 @@ WatchFace({
       font: 'fonts/BarlowSemiBold.ttf',
       align_h: hmUI.align.CENTER_H,
       align_v: hmUI.align.CENTER_V,
-      text: 'COUCHER DU SOLEIL',
-    })
-
-    // L'heure du coucher, remplie par la montre
-    creer(hmUI.widget.TEXT_IMG, {
-      x: 190,
-      y: 307,
-      font_array: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `soleil/${n}.png`),
-      type: hmUI.data_type.SUN_SET,
-      padding: true,
-      dot_image: 'soleil/deuxpoints.png',
-      align_h: hmUI.align.LEFT,
+      text: '',
     })
 
     // Le séparateur
@@ -259,8 +258,10 @@ WatchFace({
       imagePile.setProperty(hmUI.prop.SRC, `batterie/${numeroPile(batterie.getCurrent())}.png`)
 
       for (let i = 0; i < 60; i++) {
-        segments[i].setProperty(hmUI.prop.VISIBLE, i < time.getMinutes()) // <-- À CORRIGER
+        segments[i].setProperty(hmUI.prop.VISIBLE, i < time.getMinutes())
       }
+
+      texteStatut.setProperty(hmUI.prop.TEXT, messageStatut())
     }
 
     mettreAJour()
