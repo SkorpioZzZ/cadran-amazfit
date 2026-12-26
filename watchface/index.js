@@ -2,6 +2,8 @@ import * as hmUI from '@zos/ui'
 import { Time } from '@zos/sensor'
 
 const time = new Time()
+const JOURS = ['LUN', 'MAR', 'MER', 'JEU', 'VEN', 'SAM', 'DIM']
+const MOIS = ['JANV', 'FÉVR', 'MARS', 'AVR', 'MAI', 'JUIN', 'JUIL', 'AOÛT', 'SEPT', 'OCT', 'NOV', 'DÉC']
 
 // 5 devient "05"
 function deuxChiffres(n) {
@@ -49,9 +51,25 @@ WatchFace({
       text: '',
     })
 
+    // La date, en haut
+    const date = hmUI.createWidget(hmUI.widget.TEXT, {
+      x: 0,
+      y: 50,
+      w: 466,
+      h: 40,
+      color: 0xf2f2f2,
+      text_size: 30,
+      align_h: hmUI.align.CENTER_H,
+      align_v: hmUI.align.CENTER_V,
+      text: '',
+    })
+
     const mettreAJour = () => {
       heures.setProperty(hmUI.prop.TEXT, deuxChiffres(time.getHours()))
       minutes.setProperty(hmUI.prop.TEXT, deuxChiffres(time.getHours())) // <-- LIGNE 2 À CHANGER
+      const jour = JOURS[time.getDay() - 1] // <-- À CORRIGER
+      const mois = MOIS[time.getMonth() - 1]
+      date.setProperty(hmUI.prop.TEXT, `${jour} ${time.getDate()} ${mois}`)
     }
 
     mettreAJour()
