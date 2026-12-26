@@ -12,7 +12,7 @@
     "vender": "zepp",
     "description": "Cadran V8 watchface"
   },
-  "permissions": ["data:user.hd.step"],
+  "permissions": ["data:user.hd.step", "data:user.hd.heart_rate"],
   "runtime": {
     "apiVersion": {
       "compatible": "2.1.0",

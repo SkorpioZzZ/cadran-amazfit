@@ -1,9 +1,10 @@
 import * as hmUI from '@zos/ui'
-import { Time, Battery, Step } from '@zos/sensor'
+import { Time, Battery, Step, HeartRate } from '@zos/sensor'
 
 const time = new Time()
 const batterie = new Battery()
 const pas = new Step()
+const cardio = new HeartRate()
 
 const JOURS = ['LUN', 'MAR', 'MER', 'JEU', 'VEN', 'SAM', 'DIM']
 const MOIS = ['JANV', 'FÉVR', 'MARS', 'AVR', 'MAI', 'JUIN', 'JUIL', 'AOÛT', 'SEPT', 'OCT', 'NOV', 'DÉC']
@@ -94,6 +95,19 @@ WatchFace({
       text: '',
     })
 
+    // Le cardio, en haut à gauche
+    const texteCardio = hmUI.createWidget(hmUI.widget.TEXT, {
+      x: 162,
+      y: 100,
+      w: 80,
+      h: 40,
+      color: 0xf2f2f2,
+      text_size: 30,
+      align_h: hmUI.align.LEFT,
+      align_v: hmUI.align.CENTER_V,
+      text: '',
+    })
+
     const mettreAJour = () => {
       heures.setProperty(hmUI.prop.TEXT, deuxChiffres(time.getHours()))
       minutes.setProperty(hmUI.prop.TEXT, deuxChiffres(time.getHours()))
@@ -105,6 +119,8 @@ WatchFace({
       texteBatterie.setProperty(hmUI.prop.TEXT, `${batterie.getCurrent()} %`)
 
       textePas.setProperty(hmUI.prop.TEXT, `${pas.getCurrent()}`)
+
+      texteCardio.setProperty(hmUI.prop.TEXT, `${cardio.getLast()}`)
     }
 
     mettreAJour()
