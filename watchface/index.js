@@ -219,14 +219,14 @@ WatchFace({
       align_h: hmUI.align.LEFT,
     })
 
-    // Le titre
+    // Le statut
     const texteStatut = creer(hmUI.widget.TEXT, {
       x: 0,
-      y: 273,
+      y: 290,          // avant : 273
       w: 466,
       h: 40,
       color: 0xb8b8b8,
-      text_size: 22,
+      text_size: 24,   // avant : 22
       char_space: 2,
       font: 'fonts/BarlowSemiBold.ttf',
       align_h: hmUI.align.CENTER_H,
@@ -237,7 +237,7 @@ WatchFace({
     // Le séparateur
     creer(hmUI.widget.IMG, {
       x: 80,
-      y: 289,
+      y: 306,          // avant : 289
       src: 'soleil/separateur.png',
     })
 
