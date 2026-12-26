@@ -1,5 +1,6 @@
 import * as hmUI from '@zos/ui'
 import { Time, Battery, Step, HeartRate } from '@zos/sensor'
+import { POSITIONS } from './anneau'
 
 const time = new Time()
 const batterie = new Battery()
@@ -32,6 +33,18 @@ WatchFace({
       y: 0,
       src: 'fond.png',
     })
+
+    // Les 60 segments de l'anneau
+    const segments = []
+    for (let i = 0; i < 60; i++) {
+      segments.push(
+        hmUI.createWidget(hmUI.widget.IMG, {
+          x: POSITIONS[i][0],
+          y: POSITIONS[i][1],
+          src: `anneau/${i}.png`,
+        })
+      )
+    }
 
     // L'icône du cœur
     hmUI.createWidget(hmUI.widget.IMG, {
@@ -114,7 +127,7 @@ WatchFace({
     // La batterie, en bas à gauche
     const texteBatterie = hmUI.createWidget(hmUI.widget.TEXT, {
       x: 154,
-      y: 360,
+      y: 354,
       w: 90,
       h: 40,
       color: 0xf2f2f2,
@@ -128,7 +141,7 @@ WatchFace({
     // Les pas, en bas à droite
     const textePas = hmUI.createWidget(hmUI.widget.TEXT, {
       x: 287,
-      y: 360,
+      y: 354,
       w: 100,
       h: 40,
       color: 0xf2f2f2,
@@ -142,7 +155,7 @@ WatchFace({
     // Le cardio, en haut à gauche
     const texteCardio = hmUI.createWidget(hmUI.widget.TEXT, {
       x: 162,
-      y: 100,
+      y: 95,
       w: 80,
       h: 40,
       color: 0xf2f2f2,
@@ -168,6 +181,10 @@ WatchFace({
       texteCardio.setProperty(hmUI.prop.TEXT, `${cardio.getLast()}`)
 
       imagePile.setProperty(hmUI.prop.SRC, `batterie/${numeroPile(batterie.getCurrent())}.png`)
+
+      for (let i = 0; i < 60; i++) {
+        segments[i].setProperty(hmUI.prop.VISIBLE, i < time.getMinutes()) // <-- À CORRIGER
+      }
     }
 
     mettreAJour()
