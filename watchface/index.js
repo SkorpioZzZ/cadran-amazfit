@@ -14,6 +14,16 @@ function deuxChiffres(n) {
   return String(n).padStart(2, '0')
 }
 
+// Donne le numéro de l'image selon le pourcentage
+function numeroPile(niveau) {
+  if (niveau <= 5) return 0
+  if (niveau <= 15) return 1
+  if (niveau <= 35) return 2
+  if (niveau <= 60) return 3
+  if (niveau <= 85) return 4
+  return 5
+}
+
 WatchFace({
   build() {
     // Le fond
@@ -35,6 +45,13 @@ WatchFace({
       x: 253,
       y: 366,
       src: 'icones/pas.png',
+    })
+
+    // L'icône de la batterie
+    const imagePile = hmUI.createWidget(hmUI.widget.IMG, {
+      x: 106,
+      y: 360,
+      src: 'batterie/5.png',
     })
 
     // Les heures, à gauche
@@ -142,6 +159,8 @@ WatchFace({
       textePas.setProperty(hmUI.prop.TEXT, `${pas.getCurrent()}`)
 
       texteCardio.setProperty(hmUI.prop.TEXT, `${cardio.getLast()}`)
+
+      imagePile.setProperty(hmUI.prop.SRC, `batterie/${numeroPile(batterie.getCurrent())}.png`)
     }
 
     mettreAJour()
