@@ -10,6 +10,16 @@ const cardio = new HeartRate()
 const JOURS = ['LUN', 'MAR', 'MER', 'JEU', 'VEN', 'SAM', 'DIM']
 const MOIS = ['JANV', 'FÉVR', 'MARS', 'AVR', 'MAI', 'JUIN', 'JUIL', 'AOÛT', 'SEPT', 'OCT', 'NOV', 'DÉC']
 
+// La position dans la liste = le code météo de Zepp OS
+const METEO = [
+  'eclaircies', 'pluie', 'neige', 'soleil', 'nuage',      // 0 à 4
+  'pluie', 'neige', 'pluie', 'neige', 'neige',             // 5 à 9
+  'pluie', 'brouillard', 'neige', 'brouillard', 'brouillard', // 10 à 14
+  'orage', 'neige', 'brouillard', 'pluie', 'pluie',        // 15 à 19
+  'orage', 'pluie', 'brouillard', 'brouillard', 'pluie',   // 20 à 24
+  'inconnu', 'nuage', 'pluie', 'nuit',                  // 25 à 28
+]
+
 // 5 devient "05"
 function deuxChiffres(n) {
   return String(n).padStart(2, '0')
@@ -164,6 +174,29 @@ WatchFace({
       align_h: hmUI.align.LEFT,
       align_v: hmUI.align.CENTER_V,
       text: '',
+    })
+
+    // L'icône météo
+    hmUI.createWidget(hmUI.widget.IMG_LEVEL, {
+      x: 255,
+      y: 94,
+      image_array: METEO.map((nom) => `meteo/${nom}.png`),
+      image_length: METEO.length,
+      type: hmUI.data_type.WEATHER_CURRENT,
+    })
+
+    // La température
+    hmUI.createWidget(hmUI.widget.TEXT_IMG, {
+      x: 308,
+      y: 101,
+      font_array: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `chiffres/${n}.png`),
+      type: hmUI.data_type.WEATHER_CURRENT,
+      negative_image: 'chiffres/moins.png',
+      invalid_image: 'chiffres/moins.png',
+      unit_en: 'chiffres/degre.png',
+      unit_sc: 'chiffres/degre.png',
+      unit_tc: 'chiffres/degre.png',
+      align_h: hmUI.align.LEFT,
     })
 
     const mettreAJour = () => {
