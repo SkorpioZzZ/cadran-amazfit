@@ -57,11 +57,12 @@ WatchFace({
     // Les heures, à gauche
     const heures = hmUI.createWidget(hmUI.widget.TEXT, {
       x: 0,
-      y: 153,
-      w: 208,
-      h: 160,
+      y: 112,
+      w: 216,
+      h: 180,
       color: 0xffffff,
-      text_size: 120,
+      text_size: 150,
+      font: 'fonts/BarlowBold.ttf',
       align_h: hmUI.align.RIGHT,
       align_v: hmUI.align.CENTER_V,
       text: '',
@@ -69,12 +70,13 @@ WatchFace({
 
     // Les deux-points, au milieu
     hmUI.createWidget(hmUI.widget.TEXT, {
-      x: 208,
-      y: 153,
-      w: 50,
-      h: 160,
+      x: 216,
+      y: 112,
+      w: 34,
+      h: 180,
       color: 0xff8a1f,
-      text_size: 120,
+      text_size: 150,
+      font: 'fonts/BarlowBold.ttf',
       align_h: hmUI.align.CENTER_H,
       align_v: hmUI.align.CENTER_V,
       text: ':',
@@ -82,12 +84,13 @@ WatchFace({
 
     // Les minutes, à droite
     const minutes = hmUI.createWidget(hmUI.widget.TEXT, {
-      x: 258,
-      y: 153,
-      w: 208,
-      h: 160,
+      x: 250,
+      y: 112,
+      w: 216,
+      h: 180,
       color: 0xff8a1f,
-      text_size: 120,
+      text_size: 150,
+      font: 'fonts/BarlowBold.ttf',
       align_h: hmUI.align.LEFT,
       align_v: hmUI.align.CENTER_V,
       text: '',
@@ -100,7 +103,8 @@ WatchFace({
       w: 466,
       h: 40,
       color: 0xf2f2f2,
-      text_size: 30,
+      text_size: 32,
+      font: 'fonts/BarlowSemiBold.ttf',
       align_h: hmUI.align.CENTER_H,
       align_v: hmUI.align.CENTER_V,
       text: '',
@@ -114,7 +118,8 @@ WatchFace({
       w: 90,
       h: 40,
       color: 0xf2f2f2,
-      text_size: 30,
+      text_size: 32,
+      font: 'fonts/BarlowSemiBold.ttf',
       align_h: hmUI.align.LEFT,
       align_v: hmUI.align.CENTER_V,
       text: '',
@@ -127,7 +132,8 @@ WatchFace({
       w: 100,
       h: 40,
       color: 0xf2f2f2,
-      text_size: 30,
+      text_size: 32,
+      font: 'fonts/BarlowSemiBold.ttf',
       align_h: hmUI.align.LEFT,
       align_v: hmUI.align.CENTER_V,
       text: '',
@@ -140,7 +146,8 @@ WatchFace({
       w: 80,
       h: 40,
       color: 0xf2f2f2,
-      text_size: 30,
+      text_size: 32,
+      font: 'fonts/BarlowSemiBold.ttf',
       align_h: hmUI.align.LEFT,
       align_v: hmUI.align.CENTER_V,
       text: '',
@@ -148,7 +155,7 @@ WatchFace({
 
     const mettreAJour = () => {
       heures.setProperty(hmUI.prop.TEXT, deuxChiffres(time.getHours()))
-      minutes.setProperty(hmUI.prop.TEXT, deuxChiffres(time.getHours()))
+      minutes.setProperty(hmUI.prop.TEXT, deuxChiffres(time.getMinutes()))
 
       const jour = JOURS[time.getDay() - 1]
       const mois = MOIS[time.getMonth() - 1]
