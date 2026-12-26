@@ -35,10 +35,20 @@ function numeroPile(niveau) {
   return 5
 }
 
+const AOD = hmUI.show_level.ONLY_AOD || hmUI.show_level.ONAL_AOD
+
+// Crée un widget visible seulement quand l'écran est actif
+function creer(type, options) {
+  return hmUI.createWidget(type, {
+    ...options,
+    show_level: hmUI.show_level.ONLY_NORMAL,
+  })
+}
+
 WatchFace({
   build() {
     // Le fond
-    hmUI.createWidget(hmUI.widget.IMG, {
+    creer(hmUI.widget.IMG, {
       x: 0,
       y: 0,
       src: 'fond.png',
@@ -48,7 +58,7 @@ WatchFace({
     const segments = []
     for (let i = 0; i < 60; i++) {
       segments.push(
-        hmUI.createWidget(hmUI.widget.IMG, {
+        creer(hmUI.widget.IMG, {
           x: POSITIONS[i][0],
           y: POSITIONS[i][1],
           src: `anneau/${i}.png`,
@@ -57,28 +67,28 @@ WatchFace({
     }
 
     // L'icône du cœur
-    hmUI.createWidget(hmUI.widget.IMG, {
+    creer(hmUI.widget.IMG, {
       x: 128,
       y: 106,
       src: 'icones/coeur.png',
     })
 
     // L'icône des pas
-    hmUI.createWidget(hmUI.widget.IMG, {
+    creer(hmUI.widget.IMG, {
       x: 253,
       y: 366,
       src: 'icones/pas.png',
     })
 
     // L'icône de la batterie
-    const imagePile = hmUI.createWidget(hmUI.widget.IMG, {
+    const imagePile = creer(hmUI.widget.IMG, {
       x: 106,
       y: 360,
       src: 'batterie/5.png',
     })
 
     // Les heures, à gauche
-    const heures = hmUI.createWidget(hmUI.widget.TEXT, {
+    const heures = creer(hmUI.widget.TEXT, {
       x: 0,
       y: 112,
       w: 216,
@@ -92,7 +102,7 @@ WatchFace({
     })
 
     // Les deux-points, au milieu
-    hmUI.createWidget(hmUI.widget.TEXT, {
+    creer(hmUI.widget.TEXT, {
       x: 216,
       y: 112,
       w: 34,
@@ -106,7 +116,7 @@ WatchFace({
     })
 
     // Les minutes, à droite
-    const minutes = hmUI.createWidget(hmUI.widget.TEXT, {
+    const minutes = creer(hmUI.widget.TEXT, {
       x: 250,
       y: 112,
       w: 216,
@@ -120,7 +130,7 @@ WatchFace({
     })
 
     // La date, en haut
-    const date = hmUI.createWidget(hmUI.widget.TEXT, {
+    const date = creer(hmUI.widget.TEXT, {
       x: 0,
       y: 50,
       w: 466,
@@ -135,7 +145,7 @@ WatchFace({
 
 
     // La batterie, en bas à gauche
-    const texteBatterie = hmUI.createWidget(hmUI.widget.TEXT, {
+    const texteBatterie = creer(hmUI.widget.TEXT, {
       x: 154,
       y: 354,
       w: 90,
@@ -149,7 +159,7 @@ WatchFace({
     })
 
     // Les pas, en bas à droite
-    const textePas = hmUI.createWidget(hmUI.widget.TEXT, {
+    const textePas = creer(hmUI.widget.TEXT, {
       x: 287,
       y: 354,
       w: 100,
@@ -163,7 +173,7 @@ WatchFace({
     })
 
     // Le cardio, en haut à gauche
-    const texteCardio = hmUI.createWidget(hmUI.widget.TEXT, {
+    const texteCardio = creer(hmUI.widget.TEXT, {
       x: 162,
       y: 95,
       w: 80,
@@ -177,7 +187,7 @@ WatchFace({
     })
 
     // L'icône météo
-    hmUI.createWidget(hmUI.widget.IMG_LEVEL, {
+    creer(hmUI.widget.IMG_LEVEL, {
       x: 255,
       y: 94,
       image_array: METEO.map((nom) => `meteo/${nom}.png`),
@@ -186,7 +196,7 @@ WatchFace({
     })
 
     // La température
-    hmUI.createWidget(hmUI.widget.TEXT_IMG, {
+    creer(hmUI.widget.TEXT_IMG, {
       x: 308,
       y: 101,
       font_array: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `chiffres/${n}.png`),
@@ -200,7 +210,7 @@ WatchFace({
     })
 
     // Le titre
-    hmUI.createWidget(hmUI.widget.TEXT, {
+    creer(hmUI.widget.TEXT, {
       x: 0,
       y: 273,
       w: 466,
@@ -215,7 +225,7 @@ WatchFace({
     })
 
     // L'heure du coucher, remplie par la montre
-    hmUI.createWidget(hmUI.widget.TEXT_IMG, {
+    creer(hmUI.widget.TEXT_IMG, {
       x: 190,
       y: 307,
       font_array: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `soleil/${n}.png`),
@@ -226,7 +236,7 @@ WatchFace({
     })
 
     // Le séparateur
-    hmUI.createWidget(hmUI.widget.IMG, {
+    creer(hmUI.widget.IMG, {
       x: 80,
       y: 289,
       src: 'soleil/separateur.png',
@@ -256,6 +266,27 @@ WatchFace({
     mettreAJour()
     time.onPerMinute(mettreAJour)
 
+    // Mode toujours allumé : l'heure en contour
+    hmUI.createWidget(hmUI.widget.IMG_TIME, {
+      hour_zero: 1,
+      hour_startX: 66,
+      hour_startY: 147,
+      hour_array: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `aod/h${n}.png`),
+      minute_zero: 1,
+      minute_startX: 250,
+      minute_startY: 147,
+      minute_array: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `aod/m${n}.png`),
+      show_level: AOD,
+    })
+
+    hmUI.createWidget(hmUI.widget.IMG, {
+      x: 216,
+      y: 147,
+      src: 'aod/deuxpoints.png',
+      show_level: AOD,
+    })
+
+    // Met à jour quand on revient sur le cadran
     hmUI.createWidget(hmUI.widget.WIDGET_DELEGATE, {
       resume_call: () => {
         mettreAJour()
