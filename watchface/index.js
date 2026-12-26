@@ -16,6 +16,27 @@ function deuxChiffres(n) {
 
 WatchFace({
   build() {
+    // Le fond
+    hmUI.createWidget(hmUI.widget.IMG, {
+      x: 0,
+      y: 0,
+      src: 'fond.png',
+    })
+
+    // L'icône du cœur
+    hmUI.createWidget(hmUI.widget.IMG, {
+      x: 128,
+      y: 106,
+      src: 'icones/coeur.png',
+    })
+
+    // L'icône des pas
+    hmUI.createWidget(hmUI.widget.IMG, {
+      x: 253,
+      y: 366,
+      src: 'icones/pas.png',
+    })
+
     // Les heures, à gauche
     const heures = hmUI.createWidget(hmUI.widget.TEXT, {
       x: 0,
