@@ -42,6 +42,7 @@ function messageStatut() {
   if (batterie.getCurrent() <= 15) return 'BATTERIE FAIBLE'
   if (pas.getCurrent() >= pas.getTarget()) return 'OBJECTIF ATTEINT'
   if (h >= 23 || h < 5) return 'REPOS CONSEILLÉ'
+  if (h >= 6 && h < 9 ) return 'BONJOUR ALEX'
   return 'SYSTÈMES OK'
 }
 
