@@ -76,6 +76,15 @@ WatchFace({
       )
     }
 
+    // Le repère des secondes
+    creer(hmUI.widget.TIME_POINTER, {
+      second_centerX: 233,
+      second_centerY: 233,
+      second_posX: 4,
+      second_posY: 233,
+      second_path: 'anneau/aiguille.png',
+    })
+
     // L'icône du cœur
     creer(hmUI.widget.IMG, {
       x: 128,
@@ -222,11 +231,11 @@ WatchFace({
     // Le statut
     const texteStatut = creer(hmUI.widget.TEXT, {
       x: 0,
-      y: 290,          // avant : 273
+      y: 290,
       w: 466,
       h: 40,
       color: 0xb8b8b8,
-      text_size: 24,   // avant : 22
+      text_size: 24,
       char_space: 2,
       font: 'fonts/BarlowSemiBold.ttf',
       align_h: hmUI.align.CENTER_H,
@@ -237,7 +246,7 @@ WatchFace({
     // Le séparateur
     creer(hmUI.widget.IMG, {
       x: 80,
-      y: 306,          // avant : 289
+      y: 306,          
       src: 'soleil/separateur.png',
     })
 
